@@ -1,0 +1,16 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "启动报修工作台",
+      "type": "process",
+      "command": "python3",
+      "windows": {"command": "python"},
+      "osx": {"command": "python3.10"},
+      "args": ["${workspaceFolder}/dev.py"],
+      "group": {"kind": "build", "isDefault": true},
+      "presentation": {"reveal": "always", "panel": "dedicated"},
+      "problemMatcher": []
+    }
+  ]
+}

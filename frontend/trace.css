@@ -1,0 +1,38 @@
+.turn-receipt {
+  width: fit-content;
+  max-width: 100%;
+  margin-block: .4rem .15rem;
+  color: #183a69;
+  border-inline-start: 2px solid #bd7a4e;
+  overflow-wrap: anywhere;
+}
+.receipt-link, .receipt-line {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .25rem .55rem;
+  padding: .32rem .65rem;
+  font: inherit;
+  font-size: .78rem;
+  line-height: 1.55;
+}
+.receipt-link {
+  border: 0;
+  color: #183a69;
+  background: #faf5ea;
+  text-align: start;
+  cursor: pointer;
+}
+.receipt-link:hover .receipt-id, .receipt-link:focus-visible .receipt-id { text-decoration: underline; }
+.receipt-link:focus-visible { outline: 2px solid #183a69; outline-offset: 2px; }
+.receipt-id { font-family: ui-monospace, monospace; font-weight: 650; }
+.receipt-arrow { padding-inline-start: .15rem; }
+.receipt-line { display: block; color: #4b5962; }
+.receipt-warning, .trace-failure small { color: #99421d; }
+.trace-heading, .trace-empty { margin: .35rem 0; font-size: .78rem; color: #485769; }
+.trace-call > summary, .trace-history > summary { color: #183a69; cursor: pointer; overflow-wrap: anywhere; }
+.trace-call summary small { display: inline; margin-inline-start: .7rem; font-size: .76rem; font-weight: 400; }
+.trace-call pre { overflow: auto; overflow-wrap: anywhere; white-space: pre-wrap; tab-size: 2; }
+.trace-history { padding-top: .35rem; border-top: 1px solid #d8d3c7; }
+.trace-batch { padding: .25rem 0 .25rem .6rem; border-left: 2px solid #c6c9ce; }
+.trace-batch + .trace-batch { margin-top: .4rem; }

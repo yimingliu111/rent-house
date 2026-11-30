@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#183a69">
+  <title>公寓维修值班室 · 修房通</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/handoff.css">
+  <link rel="stylesheet" href="/plan.css">
+  <link rel="stylesheet" href="/trace.css">
+  <link rel="stylesheet" href="/resident/conversations.css">
+  <script src="/resident/app.js" type="module"></script>
+</head>
+<body data-portal="resident">
+  <a class="skip" href="#main">跳至工作台</a>
+  <header class="appbar"><div class="appbar-inner">
+    <a class="brand" href="/" aria-label="修房通首页"><img src="/favicon.svg" width="35" height="35" alt=""><b>修房通</b></a><span class="portal-name">用户端</span>
+    <span id="mode" class="mode" role="status">正在连接</span>
+    <button class="signout" id="logout" type="button" hidden>退出登录</button>
+  </div></header>
+  <main id="main" tabindex="-1" class="wrap">
+    <div class="heading resident-heading">
+      <h1>公寓维修值班室</h1>
+      <div class="desk-meta"><time id="desk-date"></time><div class="persona" id="identity"></div></div>
+    </div>
+    <div id="notice" role="alert" hidden></div>
+    <div id="workspace" hidden>
+      <div class="room-register">
+        <strong id="my-room"></strong>
+        <details><summary>设备与保修台账</summary><div id="room-assets"></div></details>
+      </div>
+      <div class="conversation-workspace">
+        <aside class="conversation-rail" id="conversation-rail" data-history-open="false" aria-label="报修会话">
+          <div class="conversation-rail-head">
+            <h2>对话记录</h2>
+            <button type="button" class="icon-text" id="history-toggle" aria-expanded="false" aria-controls="conversation-list">对话记录<span data-icon="arrow"></span></button>
+            <button type="button" class="icon-text" id="new-conversation"><span data-icon="plus"></span>新建对话</button>
+          </div>
+          <div id="conversation-list" class="conversation-list"></div>
+        </aside>
+        <section class="chat slip" aria-labelledby="conversation-title">
+          <div class="panel-head chat-head">
+            <h2 id="conversation-title" tabindex="-1">报修对话</h2>
+            <div class="chat-actions">
+              <button type="button" class="icon-text" id="trace-toggle" aria-expanded="false" aria-controls="trace-panel" hidden><span data-icon="trace"></span>工具记录</button>
+              <details id="conversation-menu" class="conversation-menu" hidden>
+                <summary class="icon-button" aria-label="管理当前对话"><span data-icon="more"></span></summary>
+                <div class="conversation-options">
+                  <button type="button" data-conversation-action="rename">重命名</button>
+                  <button type="button" data-conversation-action="delete">删除对话</button>
+                </div>
+              </details>
+            </div>
+          </div>
+          <div id="trace-panel" class="trace-panel" hidden></div>
+          <div id="messages" class="messages" role="log" aria-label="报修对话" aria-live="polite"></div>
+          <section class="blue-sheet conversation-plan" id="plan-section" aria-labelledby="plan-title" hidden>
+            <header class="blue-head"><span class="crosshair" aria-hidden="true"></span><h3 id="plan-title">报修位置图</h3><span class="plan-rule" aria-hidden="true"></span><button type="button" class="icon-button" id="plan-close" aria-label="收起位置图"><span data-icon="close"></span></button></header>
+            <div id="location-plan"></div>
+          </section>
+          <form id="composer" class="composer">
+            <div class="draft-meta"><button type="button" id="pick-place" aria-expanded="false" aria-controls="plan-section"><span data-icon="pin"></span><span id="chosen-place">选报修位置</span></button><button type="button" id="clear-place" hidden aria-label="移除报修位置">移除</button></div>
+            <label class="sr-only" for="message">报修消息</label>
+            <textarea id="message" rows="2" maxlength="2000" placeholder="描述你看到或听到的现象…" required></textarea>
+            <div class="compose-foot"><span>Enter 发送 · Shift + Enter 换行</span><button id="send" class="primary" type="submit">发送 <span data-icon="send"></span></button></div>
+          </form>
+        </section>
+      </div>
+      <div class="document-shelf">
+        <section class="logbook" aria-label="我的工单簿">
+          <div class="journal-head"><div class="section-title"><h2>当前报修</h2><output id="ticket-count" class="number"></output></div></div>
+          <p id="ticket-sync-error" class="detail-error" role="status" hidden></p>
+          <div id="my-tickets">正在载入…</div>
+          <button class="more" id="more-tickets" type="button" aria-controls="my-tickets" aria-expanded="false" hidden>查看更多</button>
+          <section id="ticket-review" aria-label="待我验收" hidden>
+            <h3>待我验收 <output id="review-count" class="number"></output></h3>
+            <div id="review-tickets"></div>
+          </section>
+          <details id="ticket-archive" hidden>
+            <summary>已归档工单 <span id="archive-count" class="number"></span></summary>
+            <div id="archived-tickets"></div>
+          </details>
+        </section>
+        <section class="bulletin"><div class="journal-head"><div class="section-title"><span data-icon="broadcast"></span><h2>楼栋公告</h2></div></div><div id="bulletins">正在载入…</div></section>
+      </div>
+    </div>
+  </main>
+  <dialog id="detail" aria-labelledby="detail-title"><div class="panel-head"><div class="section-title"><span data-icon="tickets"></span><h2 id="detail-title">工单详情</h2></div><button id="detail-close" class="icon-button" type="button" aria-label="关闭工单详情"><span data-icon="close"></span></button></div><div id="detail-body"></div></dialog>
+  <dialog id="conversation-dialog" class="conversation-dialog" aria-labelledby="conversation-dialog-title">
+    <form id="conversation-form">
+      <h2 id="conversation-dialog-title"></h2>
+      <div id="conversation-name-field">
+        <label for="conversation-name">对话名称</label>
+        <input type="text" id="conversation-name" maxlength="60" autocomplete="off">
+      </div>
+      <p id="conversation-delete-note" hidden></p>
+      <p id="conversation-error" role="alert" hidden></p>
+      <div class="conversation-dialog-actions">
+        <button type="button" class="icon-text" id="conversation-cancel">取消</button>
+        <button type="submit" class="primary" id="conversation-confirm">保存</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

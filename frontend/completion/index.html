@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>维修完工上报 · 修房通</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/completion/app.js" type="module"></script>
+</head>
+<body>
+  <header class="appbar"><div class="appbar-inner">
+    <a class="brand" href="/" aria-label="修房通首页"><img src="/favicon.svg" width="35" height="35" alt=""><b>修房通</b></a>
+  </div></header>
+  <main class="repair-sheet">
+    <h1>维修完工上报</h1>
+    <p id="completion-ticket" class="repair-meta" hidden></p>
+    <p id="completion-message" role="status">正在核对工单…</p>
+    <p id="completion-error" class="detail-error" role="alert" hidden></p>
+    <button type="button" id="completion-retry" class="icon-text" hidden>重试连接</button>
+    <form id="completion-form" class="repair-form" hidden>
+      <label for="completion-description">完工描述</label>
+      <p id="completion-help">请写清现场看到什么、做了哪些维修，以及试用结果。</p>
+      <textarea id="completion-description" rows="6" maxlength="3000" required
+        aria-describedby="completion-help"></textarea>
+      <button class="primary" type="submit">提交完工描述</button>
+    </form>
+    <section id="completion-verdict" class="repair-block" aria-labelledby="completion-verdict-title" hidden>
+      <h2 id="completion-verdict-title">责任划分</h2>
+      <div id="completion-outcome" class="repair-report" aria-live="polite"></div>
+      <div id="completion-response"></div>
+    </section>
+  </main>
+</body>
+</html>

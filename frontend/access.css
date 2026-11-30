@@ -1,0 +1,54 @@
+.access { min-height: 100svh; }
+.brand { text-decoration: none; }
+.access-back { color: var(--blue); font-size: 14px; margin-left: auto; text-underline-offset: 4px; }
+.access-wrap { width: min(1120px, calc(100% - clamp(40px,8vw,144px))); margin: 0 auto; padding-block: clamp(34px, 8vh, 100px); }
+.access-spread { display: grid; grid-template-columns: 1.04fr 1fr; background: var(--sheet); border: 1px solid #aab3b4; min-height: min(65vh, 610px); }
+.access-art { --plan-blue: #183a69; position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 36px; padding: clamp(32px,4.4vw,68px); color: #fffdf6; background: var(--blue); overflow: hidden; }
+.art-title { color: inherit; position: relative; font-size: clamp(38px,4.4vw,67px); line-height: 1.1; font-weight: 650; letter-spacing: -.045em; }
+.art-line { position: relative; font-size: 15px; margin-top: 16px; color: #d2dfec; }
+.plan-preview { color: #fff; width: 100%; align-self: center; max-width: 465px; }
+.plan-preview .floor-drawing { display: block; width: 100%; }
+.plan-preview .floor-zone { pointer-events: none; }
+.access-form { align-self: center; padding: clamp(32px,5.5vw,86px); }
+.access-form h1,.access-form h2 { color: var(--ink); font-size: clamp(28px,2.6vw,43px); letter-spacing: -.04em; line-height: 1.18; }
+.entry-links { margin-top: 35px; border-top: 2px solid var(--blue); }
+.entry-links a { display: flex; align-items: center; gap: 18px; padding: 23px 3px; border-bottom: 1px solid var(--rule); color: var(--blue); text-decoration: none; }
+.entry-links a:hover { background: #efeee5; }
+.entry-links a > [data-icon]:first-child { width: 27px; height: 27px; }
+.entry-links a > [data-icon]:last-child { margin-left: auto; transition: transform .18s ease; }
+.entry-links a:hover > [data-icon]:last-child { transform: translateX(3px); }
+.entry-links strong { font-size: 22px; font-weight: 620; }
+.entry-links p,.form-intro,.access-help { color: var(--muted); font-size: 14px; }
+.entry-links p { margin-top: 3px; }
+.form-intro { margin: 12px 0 26px; }
+.access-form form { display: grid; align-items: start; }
+.access-form label { font-weight: 650; font-size: 14px; }
+.access-form input,.access-form select { width: 100%; min-height: 48px; border: 1px solid #abb2b1; color: var(--ink); background: #fffcf4; margin: 6px 0 18px; padding: 10px 12px; border-radius: 2px; }
+.auth-submit { justify-content: space-between; min-height: 48px; margin-top: 4px; }
+.access-help { margin-top: 16px; font-size: 12px; }
+.login-error { color: var(--rust); font-size: 14px; margin: -4px 0 10px; }
+.reload-rooms { justify-self: start; color: var(--blue); text-decoration: underline; margin-bottom: 10px; }
+.office-art { background: #243c4d; }
+.shift-key { border-top: 2px solid #c5dadc; padding-top: 12px; color: #eef5ec; }
+.shift-key strong { font-size: 14px; }
+.shift-key dl { display: grid; grid-template-columns: max-content 1fr; gap: 0; border: none; margin: 6px 0 0; padding: 0; }
+.shift-key dt,.shift-key dd { color: inherit; border-top: 1px solid #ffffff40; padding: 13px 0; }
+.shift-key dd { text-align: right; color: #cfdde2; }
+.shift-key dt { display: flex; align-items: center; gap: 9px; }
+.lamp { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
+.lamp.normal { background: #8cd3aa; }.lamp.repair { background: #f3cd57; }.lamp.urgent { background: #fc9680; }
+@media (max-width: 710px) {
+  .access-wrap { width: calc(100% - 28px); padding-block: 20px; }
+  .access-spread { display: block; }
+  .access-art { display: grid; grid-template-columns: minmax(0, 1fr) minmax(100px, .66fr); padding: 24px 20px; align-items: center; gap: 8px; }
+  .art-title { font-size: 34px; }.art-line { font-size: 12px; margin-top: 8px; }
+  .access-art .art-title br { display: none; }
+  .access .plan-preview { min-width: 0; }
+  .access-form { padding: 28px 22px; }
+  .office-art .shift-key dd,.office-art .shift-key strong { display: none; }
+  .office-art .shift-key { border: 0; padding: 0 0 0 16px; }
+  .office-art .shift-key dl { display: grid; grid-template-columns: 1fr; }
+  .office-art .shift-key dt { padding: 3px 0; border: 0; }
+  .entry-links { margin-top: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .entry-links a > [data-icon] { transition: none; } }

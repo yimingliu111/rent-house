@@ -1,0 +1,46 @@
+.room-board { padding: clamp(18px,2.4vw,32px); border: 1px solid var(--rule); background: var(--sheet); border-top: 3px solid var(--blue); margin-bottom: 24px; }
+.board-head,.board-sync { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.board-head h2 { font-size: clamp(24px,2vw,32px); line-height: 1.2; color: var(--blue); }
+.board-head p,.board-sync { color: var(--muted); font-size: 13px; }
+.board-head p { margin-top: 6px; }
+.board-sync .icon-text { border: 1px solid var(--rule); padding-inline: 10px; background: var(--sheet); }
+.room-legend { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-block: 18px 12px; }
+.room-legend span { display: inline-flex; gap: 7px; align-items: center; color: var(--ink); font-size: 13px; }
+.room-legend output { font: 600 14px var(--mono); }
+[data-state=normal] { --status-dot: #288456; --status-paper: #e6f1e7; --status-ink: #215b3d; }
+[data-state=repair] { --status-dot: #e1ac0a; --status-paper: #fff0b9; --status-ink: #68500b; }
+[data-state=urgent] { --status-dot: #bd4138; --status-paper: #fbe3dc; --status-ink: #852e25; }
+.building-alert {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px 24px;
+  padding: 16px 22px; margin-bottom: 16px; border: 1px solid var(--status-dot);
+  background: var(--status-paper); color: var(--status-ink);
+}
+.building-alert h2 { font-size: 1.25rem; line-height: 1.35; }
+.building-alert p { margin-top: 5px; }
+.building-alert .alert-evidence { font-size: .8125rem; overflow-wrap: anywhere; }
+.alert-reference { white-space: nowrap; }
+.building-alert .action { margin-inline-start: auto; }
+.building-alert .action:disabled { opacity: .65; cursor: wait; }
+.building-alert-history { margin-bottom: 16px; border: 1px solid var(--rule); background: var(--sheet); }
+.building-alert-history summary { padding: 9px 14px; color: var(--blue); font-size: .875rem; cursor: pointer; }
+.building-alert-history #resolved-alert-list { padding: 0 14px 12px; }
+.building-alert-history .building-alert:last-child { margin-bottom: 0; }
+.room-legend i,.door-state i { width: 10px; height: 10px; flex: none; border-radius: 50%; background: var(--status-dot); border: 1px solid #0002; }
+.room-floor { border-top: 1px solid var(--rule); padding: 14px 0; display: grid; grid-template-columns: minmax(64px,85px) 1fr; align-items: start; gap: 10px; }
+.room-floor:last-child { padding-bottom: 0; }
+.room-floor h3 { color: var(--blue); font-size: 14px; padding-top: 9px; }
+.room-doors { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 7px; }
+.door { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 6px 9px; text-align: left; background: var(--status-paper, var(--paper)); color: var(--status-ink, var(--ink)); padding: 12px 14px; outline-offset: 2px; border: 1px solid transparent; transition: border-color .15s ease; min-height: 72px; }
+.door:hover { border-color: var(--status-ink); }.door[aria-pressed=true] { outline: 2px solid var(--blue); outline-offset: -2px; }
+.door:focus-visible { outline: 3px solid var(--rust); outline-offset: 2px; }
+.door-number { font-size: 18px; font-weight: 680; line-height: 1.25; }
+.door-state { display: flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; }
+.door-count { grid-column: 1/-1; font-size: 12px; }
+@media (max-width: 1050px) { .room-floor { grid-template-columns: 68px 1fr; }.door { grid-template-columns: 1fr; gap: 3px; }.door-state { grid-row: 2; }.room-doors { gap: 5px; } }
+@media (max-width: 710px) { .room-board { padding: 16px 12px; }.board-sync { flex-direction: column-reverse; gap: 3px; align-items: end; font-size: 11px; }.room-floor { grid-template-columns: 1fr; gap: 7px; }.room-floor h3 { padding: 0; }.room-doors { grid-template-columns: repeat(2,minmax(0,1fr)); }.door { grid-template-columns: 1fr auto; min-height: 68px; }.door-state { grid-row: auto; }.room-legend { gap: 10px 17px; }.door-number { font-size: 16px; } }
+@media (max-width: 360px) { .door { padding: 8px; }.door-state { gap: 3px; } }
+@media (max-width: 710px) {
+  .building-alert { padding: 14px 12px; }
+  .building-alert .action { margin-inline-start: 0; min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) { .door { transition: none; } }

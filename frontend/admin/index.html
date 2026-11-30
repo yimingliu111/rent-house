@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#183a69">
+  <title>楼栋调度室 · 修房通</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/handoff.css">
+  <link rel="stylesheet" href="/rooms.css">
+  <link rel="stylesheet" href="/admin/reference.css">
+  <script src="/admin/app.js" type="module"></script>
+</head>
+<body data-portal="manager">
+  <a class="skip" href="#main">跳至工作台</a>
+  <header class="appbar"><div class="appbar-inner">
+    <a class="brand" href="/" aria-label="修房通首页"><img src="/favicon.svg" width="35" height="35" alt=""><b>修房通</b></a><span class="portal-name">管理员端</span>
+
+    <button class="signout" id="logout" type="button" hidden>退出登录</button>
+  </div></header>
+  <main id="main" tabindex="-1" class="wrap">
+    <div class="heading">
+      <div><h1>楼栋调度室</h1><p>查看房间维修状态、工单和楼栋业务资料。</p></div>
+      <div class="desk-meta"><time id="desk-date"></time><div class="persona" id="identity"></div></div>
+    </div>
+    <div id="notice" role="alert" hidden></div>
+    <div id="workspace" hidden>
+      <nav class="desk-nav" aria-label="管理员工作台"><a href="#work" id="nav-work" aria-current="page">房态与工单</a><a href="#assets" id="nav-reference">业务资料</a></nav>
+      <section id="urgent-room-tickets" aria-label="待接手的紧急报修" aria-live="polite" hidden></section>
+      <div id="operations-view">
+      <section id="building-alerts" aria-label="楼栋紧急检修告警" hidden>
+        <div id="active-building-alerts" aria-live="polite"></div>
+        <details id="resolved-building-alerts" class="building-alert-history" hidden>
+          <summary id="resolved-alert-summary"></summary>
+          <div id="resolved-alert-list"></div>
+        </details>
+      </section>
+      <section class="room-board" aria-labelledby="room-title">
+        <div class="board-head"><div><h2 id="room-title">房间状态</h2><p id="room-total" aria-live="polite">正在读取房态…</p></div>
+          <div class="board-sync"><span id="room-update"></span><button id="queue-refresh" class="icon-text" type="button"><span data-icon="refresh"></span>刷新房态</button></div></div>
+        <div class="room-legend" aria-label="房态图例">
+          <span data-state="normal"><i></i>正常 <output id="normal-count">—</output></span>
+          <span data-state="repair"><i></i>有报修 <output id="repair-count">—</output></span>
+          <span data-state="urgent"><i></i>紧急 <output id="urgent-count">—</output></span>
+        </div>
+        <div id="room-board" aria-label="按房间筛选工单"></div>
+      </section>
+    <section class="staff-board" id="staff" aria-label="工单队列">
+      <div class="panel-head"><div class="section-title"><span data-icon="tickets"></span><h2 id="queue-title">公寓工单交接簿</h2></div><button id="clear-room" type="button" class="icon-text" hidden>显示全部房间</button></div>
+      <details id="duty-panel" class="room-register"><summary>师傅管理 · 在岗与请假</summary><div id="duty-list"></div></details>
+      <div id="handoff"></div>
+      <div class="queue-controls"><select aria-label="按负责师傅筛选" id="worker-id"><option value="">全部师傅</option></select><label class="search"><span data-icon="search"></span><input type="search" id="filter-text" placeholder="搜索单号、位置或报修内容" aria-label="搜索工单"></label><select id="filter-state" aria-label="筛选工单状态"><option value="">在修状态</option></select></div>
+      <div id="queue"></div>
+    </section>
+      </div>
+      <section id="reference-view" class="ref-sheet" aria-label="模拟业务资料" hidden>
+        <nav class="ref-index" aria-label="业务资料目录">
+          <h2>资料目录</h2>
+          <a href="#assets">设备与保修</a><a href="#manual">排查与费用</a><a href="#roster">师傅排班</a><a href="#samples">报修样例</a>
+        </nav>
+        <div class="ref-main">
+          <header class="ref-head"><div><h2 id="ref-title" tabindex="-1">家电台账与保修表</h2><p id="ref-meta" role="status"></p></div>
+            <button type="button" class="icon-text" id="ref-refresh"><span data-icon="refresh"></span>刷新资料</button></header>
+          <p id="ref-error" role="alert" hidden></p>
+          <div class="ref-filters" id="ref-filters" hidden>
+            <label id="ref-room-label">房间<select id="ref-room"></select></label>
+            <label id="ref-warranty-label">保修状态<select id="ref-warranty"><option value="">全部状态</option><option>在保</option><option>过保</option><option>待核对</option></select></label>
+            <label id="ref-model-label" hidden>适用型号<select id="ref-model"></select></label>
+            <label id="ref-day-label" hidden>排班日期<select id="ref-day"></select></label>
+          </div>
+          <div id="ref-content"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <dialog id="detail" aria-labelledby="detail-title"><div class="panel-head"><div class="section-title"><span data-icon="tickets"></span><h2 id="detail-title">工单详情</h2></div><button id="detail-close" class="icon-button" type="button" aria-label="关闭工单详情"><span data-icon="close"></span></button></div><div id="detail-body"></div></dialog>
+</body>
+</html>

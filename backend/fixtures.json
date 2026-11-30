@@ -1,0 +1,978 @@
+{
+  "default_room": "B栋403",
+  "workers": [
+    {
+      "id": "W01",
+      "name": "张师傅",
+      "skill": "水电维修",
+      "skills": [
+        "plumbing",
+        "electrical"
+      ],
+      "building": "B栋",
+      "hours": [
+        "09:00",
+        "14:00",
+        "19:00"
+      ]
+    },
+    {
+      "id": "W02",
+      "name": "刘师傅",
+      "skill": "空调维保",
+      "skills": [
+        "hvac"
+      ],
+      "building": "B栋",
+      "hours": [
+        "09:00",
+        "14:00"
+      ]
+    },
+    {
+      "id": "W03",
+      "name": "陈师傅",
+      "skill": "授权门锁维护",
+      "skills": [
+        "lock"
+      ],
+      "building": "B栋",
+      "hours": [
+        "14:00",
+        "19:00"
+      ]
+    },
+    {
+      "id": "W04",
+      "backup_for": "W02",
+      "name": "何师傅",
+      "skill": "空调备班",
+      "skills": [
+        "hvac"
+      ],
+      "building": "B栋",
+      "hours": [
+        "09:00",
+        "14:00"
+      ]
+    },
+    {
+      "id": "W05",
+      "name": "林师傅",
+      "skill": "综合小修（家具、门窗五金）",
+      "skills": ["handyman"],
+      "building": "B栋",
+      "hours": ["09:00", "14:00", "19:00"]
+    }
+  ],
+  "devices": [
+    {
+      "id": "D-403-01",
+      "room": "B栋403",
+      "location": "B栋403 客厅",
+      "area": "客厅",
+      "name": "壁挂空调",
+      "model": "HT-A01",
+      "category": "hvac",
+      "aliases": [
+        "空调",
+        "冷气",
+        "室内机"
+      ],
+      "warranty_until": "2028-12-31",
+      "owner": "房东配套",
+      "service_record": "2026-06-12 例行检查，未见异常"
+    },
+    {
+      "id": "D-403-02",
+      "room": "B栋403",
+      "location": "B栋403 卧室",
+      "area": "卧室",
+      "name": "卧室空调",
+      "model": "HT-A01",
+      "category": "hvac",
+      "aliases": [
+        "空调",
+        "冷气",
+        "室内机"
+      ],
+      "warranty_until": "2025-01-31",
+      "owner": "房东配套",
+      "service_record": "暂无维修记录"
+    },
+    {
+      "id": "D-403-03",
+      "room": "B栋403",
+      "location": "B栋403 卫生间",
+      "area": "卫生间",
+      "name": "热水终端",
+      "model": "HT-H02",
+      "category": "plumbing",
+      "aliases": [
+        "热水",
+        "热水器"
+      ],
+      "warranty_until": "2028-12-31",
+      "owner": "房东配套",
+      "service_record": "2026-06-12 例行检查，未见异常"
+    },
+    {
+      "id": "D-403-04",
+      "room": "B栋403",
+      "location": "B栋403 入户门",
+      "area": "入户门",
+      "name": "入户门锁",
+      "model": "HT-L01",
+      "category": "lock",
+      "aliases": [
+        "门锁",
+        "钥匙",
+        "门打不开"
+      ],
+      "warranty_until": "2028-12-31",
+      "owner": "房东配套",
+      "service_record": "暂无维修记录"
+    },
+    {
+      "id": "D-403-05",
+      "room": "B栋403",
+      "location": "B栋403 厨房",
+      "area": "厨房",
+      "name": "厨房龙头",
+      "model": "HT-T03",
+      "category": "plumbing",
+      "aliases": [
+        "龙头",
+        "水嘴"
+      ],
+      "warranty_until": "2025-01-31",
+      "owner": "房东配套",
+      "service_record": "2026-06-12 例行检查，未见异常"
+    },
+    {
+      "id": "D-403-06",
+      "room": "B栋403",
+      "location": "B栋403 客厅",
+      "area": "客厅",
+      "name": "电源插座",
+      "model": "HT-S01",
+      "category": "electrical",
+      "aliases": [
+        "插座",
+        "插排"
+      ],
+      "warranty_until": "2028-12-31",
+      "owner": "房东配套",
+      "service_record": "暂无维修记录"
+    },
+    {
+      "id": "D-403-07",
+      "room": "B栋403",
+      "location": "B栋403 卫生间",
+      "area": "卫生间",
+      "name": "坐便器",
+      "model": "HT-WC01",
+      "category": "plumbing",
+      "aliases": [
+        "马桶",
+        "坐便"
+      ],
+      "warranty_until": "2025-06-30",
+      "owner": "房东配套",
+      "service_record": "2026-09-08 检查水箱与排水，当时排水正常"
+    },
+    {
+      "id": "D-401-01",
+      "room": "B栋401",
+      "location": "B栋401 客厅",
+      "area": "客厅",
+      "name": "壁挂空调",
+      "model": "HT-A01",
+      "category": "hvac",
+      "aliases": [
+        "空调",
+        "冷气",
+        "室内机"
+      ],
+      "warranty_until": "2025-01-31",
+      "owner": "房东配套",
+      "service_record": "2026-06-12 例行检查，未见异常"
+    },
+    {
+      "id": "D-401-02",
+      "room": "B栋401",
+      "location": "B栋401 卧室",
+      "area": "卧室",
+      "name": "卧室空调",
+      "model": "HT-A01",
+      "category": "hvac",
+      "aliases": [
+        "空调",
+        "冷气",
+        "室内机"
+      ],
+      "warranty_until": "2028-12-31",
+      "owner": "房东配套",
+      "service_record": "暂无维修记录"
+    },
+    {
+      "id": "D-401-03",
+      "room": "B栋401",
+      "location": "B栋401 卫生间",
+      "area": "卫生间",
+      "name": "热水终端",
+      "model": "HT-H02",
+      "category": "plumbing",
+      "aliases": [
+        "热水",
+        "热水器"
+      ],
+      "warranty_until": "2028-12-31",
+      "owner": "房东配套",
+      "service_record": "2026-06-12 例行检查，未见异常"
+    },
+    {
+      "id": "D-401-04",
+      "room": "B栋401",
+      "location": "B栋401 入户门",
+      "area": "入户门",
+      "name": "入户门锁",
+      "model": "HT-L01",
+      "category": "lock",
+      "aliases": [
+        "门锁",
+        "钥匙",
+        "门打不开"
+      ],
+      "warranty_until": "2025-01-31",
+      "owner": "房东配套",
+      "service_record": "暂无维修记录"
+    },
+    {
+      "id": "D-401-05",
+      "room": "B栋401",
+      "location": "B栋401 厨房",
+      "area": "厨房",
+      "name": "厨房龙头",
+      "model": "HT-T03",
+      "category": "plumbing",
+      "aliases": [
+        "龙头",
+        "水嘴"
+      ],
+      "warranty_until": "2028-12-31",
+      "owner": "房东配套",
+      "service_record": "2026-06-12 例行检查，未见异常"
+    },
+    {
+      "id": "D-401-06",
+      "room": "B栋401",
+      "location": "B栋401 客厅",
+      "area": "客厅",
+      "name": "电源插座",
+      "model": "HT-S01",
+      "category": "electrical",
+      "aliases": [
+        "插座",
+        "插排"
+      ],
+      "warranty_until": "2028-12-31",
+      "owner": "房东配套",
+      "service_record": "暂无维修记录"
+    },
+    {
+      "id": "D-401-07",
+      "room": "B栋401",
+      "location": "B栋401 卫生间",
+      "area": "卫生间",
+      "name": "坐便器",
+      "model": "HT-WC01",
+      "category": "plumbing",
+      "aliases": [
+        "马桶",
+        "坐便"
+      ],
+      "warranty_until": "2025-06-30",
+      "owner": "房东配套",
+      "service_record": "2026-09-08 检查水箱与排水，当时排水正常"
+    },
+    {
+      "id": "D-402-01",
+      "room": "B栋402",
+      "location": "B栋402 客厅",
+      "area": "客厅",
+      "name": "壁挂空调",
+      "model": "HT-A02",
+      "category": "hvac",
+      "aliases": [
+        "空调",
+        "冷气",
+        "室内机"
+      ],
+      "warranty_until": "2028-12-31",
+      "owner": "房东配套",
+      "service_record": "2026-06-12 例行检查，未见异常"
+    },
+    {
+      "id": "D-402-02",
+      "room": "B栋402",
+      "location": "B栋402 卧室",
+      "area": "卧室",
+      "name": "卧室空调",
+      "model": "HT-A02",
+      "category": "hvac",
+      "aliases": [
+        "空调",
+        "冷气",
+        "室内机"
+      ],
+      "warranty_until": "2028-12-31",
+      "owner": "房东配套",
+      "service_record": "暂无维修记录"
+    },
+    {
+      "id": "D-402-03",
+      "room": "B栋402",
+      "location": "B栋402 卫生间",
+      "area": "卫生间",
+      "name": "热水终端",
+      "model": "HT-H02",
+      "category": "plumbing",
+      "aliases": [
+        "热水",
+        "热水器"
+      ],
+      "warranty_until": "2025-01-31",
+      "owner": "房东配套",
+      "service_record": "2026-06-12 例行检查，未见异常"
+    },
+    {
+      "id": "D-402-04",
+      "room": "B栋402",
+      "location": "B栋402 入户门",
+      "area": "入户门",
+      "name": "入户门锁",
+      "model": "HT-L01",
+      "category": "lock",
+      "aliases": [
+        "门锁",
+        "钥匙",
+        "门打不开"
+      ],
+      "warranty_until": "2028-12-31",
+      "owner": "房东配套",
+      "service_record": "暂无维修记录"
+    },
+    {
+      "id": "D-402-05",
+      "room": "B栋402",
+      "location": "B栋402 厨房",
+      "area": "厨房",
+      "name": "厨房龙头",
+      "model": "HT-T03",
+      "category": "plumbing",
+      "aliases": [
+        "龙头",
+        "水嘴"
+      ],
+      "warranty_until": "2028-12-31",
+      "owner": "房东配套",
+      "service_record": "2026-06-12 例行检查，未见异常"
+    },
+    {
+      "id": "D-402-06",
+      "room": "B栋402",
+      "location": "B栋402 客厅",
+      "area": "客厅",
+      "name": "电源插座",
+      "model": "HT-S01",
+      "category": "electrical",
+      "aliases": [
+        "插座",
+        "插排"
+      ],
+      "warranty_until": "2025-01-31",
+      "owner": "房东配套",
+      "service_record": "暂无维修记录"
+    },
+    {
+      "id": "D-402-07",
+      "room": "B栋402",
+      "location": "B栋402 卫生间",
+      "area": "卫生间",
+      "name": "坐便器",
+      "model": "HT-WC01",
+      "category": "plumbing",
+      "aliases": [
+        "马桶",
+        "坐便"
+      ],
+      "warranty_until": "2028-06-30",
+      "owner": "房东配套",
+      "service_record": "2026-09-08 检查水箱与排水，当时排水正常"
+    },
+    {
+      "id": "D-404-01",
+      "room": "B栋404",
+      "location": "B栋404 客厅",
+      "area": "客厅",
+      "name": "壁挂空调",
+      "model": "HT-A01",
+      "category": "hvac",
+      "aliases": [
+        "空调",
+        "冷气",
+        "室内机"
+      ],
+      "warranty_until": "2028-12-31",
+      "owner": "房东配套",
+      "service_record": "2026-06-12 例行检查，未见异常"
+    },
+    {
+      "id": "D-404-02",
+      "room": "B栋404",
+      "location": "B栋404 卧室",
+      "area": "卧室",
+      "name": "卧室空调",
+      "model": "HT-A01",
+      "category": "hvac",
+      "aliases": [
+        "空调",
+        "冷气",
+        "室内机"
+      ],
+      "warranty_until": "2025-01-31",
+      "owner": "房东配套",
+      "service_record": "暂无维修记录"
+    },
+    {
+      "id": "D-404-03",
+      "room": "B栋404",
+      "location": "B栋404 卫生间",
+      "area": "卫生间",
+      "name": "热水终端",
+      "model": "HT-H02",
+      "category": "plumbing",
+      "aliases": [
+        "热水",
+        "热水器"
+      ],
+      "warranty_until": "2028-12-31",
+      "owner": "房东配套",
+      "service_record": "2026-06-12 例行检查，未见异常"
+    },
+    {
+      "id": "D-404-04",
+      "room": "B栋404",
+      "location": "B栋404 入户门",
+      "area": "入户门",
+      "name": "入户门锁",
+      "model": "HT-L01",
+      "category": "lock",
+      "aliases": [
+        "门锁",
+        "钥匙",
+        "门打不开"
+      ],
+      "warranty_until": "2028-12-31",
+      "owner": "房东配套",
+      "service_record": "暂无维修记录"
+    },
+    {
+      "id": "D-404-05",
+      "room": "B栋404",
+      "location": "B栋404 厨房",
+      "area": "厨房",
+      "name": "厨房龙头",
+      "model": "HT-T03",
+      "category": "plumbing",
+      "aliases": [
+        "龙头",
+        "水嘴"
+      ],
+      "warranty_until": "2025-01-31",
+      "owner": "房东配套",
+      "service_record": "2026-06-12 例行检查，未见异常"
+    },
+    {
+      "id": "D-404-06",
+      "room": "B栋404",
+      "location": "B栋404 客厅",
+      "area": "客厅",
+      "name": "电源插座",
+      "model": "HT-S01",
+      "category": "electrical",
+      "aliases": [
+        "插座",
+        "插排"
+      ],
+      "warranty_until": "2028-12-31",
+      "owner": "房东配套",
+      "service_record": "暂无维修记录"
+    },
+    {
+      "id": "D-404-07",
+      "room": "B栋404",
+      "location": "B栋404 卫生间",
+      "area": "卫生间",
+      "name": "坐便器",
+      "model": "HT-WC01",
+      "category": "plumbing",
+      "aliases": [
+        "马桶",
+        "坐便"
+      ],
+      "warranty_until": "2028-06-30",
+      "owner": "房东配套",
+      "service_record": "2026-09-08 检查水箱与排水，当时排水正常"
+    },
+    {
+      "id": "D-501-01",
+      "room": "B栋501",
+      "location": "B栋501 客厅",
+      "area": "客厅",
+      "name": "壁挂空调",
+      "model": "HT-A02",
+      "category": "hvac",
+      "aliases": [
+        "空调",
+        "冷气",
+        "室内机"
+      ],
+      "warranty_until": "2025-01-31",
+      "owner": "房东配套",
+      "service_record": "2026-06-12 例行检查，未见异常"
+    },
+    {
+      "id": "D-501-02",
+      "room": "B栋501",
+      "location": "B栋501 卧室",
+      "area": "卧室",
+      "name": "卧室空调",
+      "model": "HT-A02",
+      "category": "hvac",
+      "aliases": [
+        "空调",
+        "冷气",
+        "室内机"
+      ],
+      "warranty_until": "2028-12-31",
+      "owner": "房东配套",
+      "service_record": "暂无维修记录"
+    },
+    {
+      "id": "D-501-03",
+      "room": "B栋501",
+      "location": "B栋501 卫生间",
+      "area": "卫生间",
+      "name": "热水终端",
+      "model": "HT-H02",
+      "category": "plumbing",
+      "aliases": [
+        "热水",
+        "热水器"
+      ],
+      "warranty_until": "2028-12-31",
+      "owner": "房东配套",
+      "service_record": "2026-06-12 例行检查，未见异常"
+    },
+    {
+      "id": "D-501-04",
+      "room": "B栋501",
+      "location": "B栋501 入户门",
+      "area": "入户门",
+      "name": "入户门锁",
+      "model": "HT-L01",
+      "category": "lock",
+      "aliases": [
+        "门锁",
+        "钥匙",
+        "门打不开"
+      ],
+      "warranty_until": "2025-01-31",
+      "owner": "房东配套",
+      "service_record": "暂无维修记录"
+    },
+    {
+      "id": "D-501-05",
+      "room": "B栋501",
+      "location": "B栋501 厨房",
+      "area": "厨房",
+      "name": "厨房龙头",
+      "model": "HT-T03",
+      "category": "plumbing",
+      "aliases": [
+        "龙头",
+        "水嘴"
+      ],
+      "warranty_until": "2028-12-31",
+      "owner": "房东配套",
+      "service_record": "2026-06-12 例行检查，未见异常"
+    },
+    {
+      "id": "D-501-06",
+      "room": "B栋501",
+      "location": "B栋501 客厅",
+      "area": "客厅",
+      "name": "电源插座",
+      "model": "HT-S01",
+      "category": "electrical",
+      "aliases": [
+        "插座",
+        "插排"
+      ],
+      "warranty_until": "2028-12-31",
+      "owner": "房东配套",
+      "service_record": "暂无维修记录"
+    },
+    {
+      "id": "D-501-07",
+      "room": "B栋501",
+      "location": "B栋501 卫生间",
+      "area": "卫生间",
+      "name": "坐便器",
+      "model": "HT-WC01",
+      "category": "plumbing",
+      "aliases": [
+        "马桶",
+        "坐便"
+      ],
+      "warranty_until": "2028-06-30",
+      "owner": "房东配套",
+      "service_record": "2026-09-08 检查水箱与排水，当时排水正常"
+    },
+    {
+      "id": "D-502-01",
+      "room": "B栋502",
+      "location": "B栋502 客厅",
+      "area": "客厅",
+      "name": "壁挂空调",
+      "model": "HT-A01",
+      "category": "hvac",
+      "aliases": [
+        "空调",
+        "冷气",
+        "室内机"
+      ],
+      "warranty_until": "2028-12-31",
+      "owner": "房东配套",
+      "service_record": "2026-06-12 例行检查，未见异常"
+    },
+    {
+      "id": "D-502-02",
+      "room": "B栋502",
+      "location": "B栋502 卧室",
+      "area": "卧室",
+      "name": "卧室空调",
+      "model": "HT-A01",
+      "category": "hvac",
+      "aliases": [
+        "空调",
+        "冷气",
+        "室内机"
+      ],
+      "warranty_until": "2028-12-31",
+      "owner": "房东配套",
+      "service_record": "暂无维修记录"
+    },
+    {
+      "id": "D-502-03",
+      "room": "B栋502",
+      "location": "B栋502 卫生间",
+      "area": "卫生间",
+      "name": "热水终端",
+      "model": "HT-H02",
+      "category": "plumbing",
+      "aliases": [
+        "热水",
+        "热水器"
+      ],
+      "warranty_until": "2025-01-31",
+      "owner": "房东配套",
+      "service_record": "2026-06-12 例行检查，未见异常"
+    },
+    {
+      "id": "D-502-04",
+      "room": "B栋502",
+      "location": "B栋502 入户门",
+      "area": "入户门",
+      "name": "入户门锁",
+      "model": "HT-L01",
+      "category": "lock",
+      "aliases": [
+        "门锁",
+        "钥匙",
+        "门打不开"
+      ],
+      "warranty_until": "2028-12-31",
+      "owner": "房东配套",
+      "service_record": "暂无维修记录"
+    },
+    {
+      "id": "D-502-05",
+      "room": "B栋502",
+      "location": "B栋502 厨房",
+      "area": "厨房",
+      "name": "厨房龙头",
+      "model": "HT-T03",
+      "category": "plumbing",
+      "aliases": [
+        "龙头",
+        "水嘴"
+      ],
+      "warranty_until": "2028-12-31",
+      "owner": "房东配套",
+      "service_record": "2026-06-12 例行检查，未见异常"
+    },
+    {
+      "id": "D-502-06",
+      "room": "B栋502",
+      "location": "B栋502 客厅",
+      "area": "客厅",
+      "name": "电源插座",
+      "model": "HT-S01",
+      "category": "electrical",
+      "aliases": [
+        "插座",
+        "插排"
+      ],
+      "warranty_until": "2025-01-31",
+      "owner": "房东配套",
+      "service_record": "暂无维修记录"
+    },
+    {
+      "id": "D-502-07",
+      "room": "B栋502",
+      "location": "B栋502 卫生间",
+      "area": "卫生间",
+      "name": "坐便器",
+      "model": "HT-WC01",
+      "category": "plumbing",
+      "aliases": [
+        "马桶",
+        "坐便"
+      ],
+      "warranty_until": "2025-06-30",
+      "owner": "房东配套",
+      "service_record": "2026-09-08 检查水箱与排水，当时排水正常"
+    }
+  ],
+  "manuals": [
+    {
+      "id": "M-AC-01",
+      "model": "HT-A01",
+      "query": "空调不制冷",
+      "code": "",
+      "self_check": {
+        "observations": ["送风", "FAN"],
+        "reply": "送风模式只循环室内空气。请按遥控器的“模式”键，切到“制冷”或“COOL”，运行几分钟。出风开始变凉了吗？"
+      },
+      "text": "仅询问面板所示模式。若显示送风，可建议租客在遥控器上选择制冷并观察。已经试过或仍无改善时交维保组；不要求拆机。"
+    },
+    {
+      "id": "M-AC-02",
+      "model": "HT-A01",
+      "query": "空调显示 E1",
+      "code": "E1",
+      "text": "本模拟型号的手册要求记录显示码并交维保人员，不要求住户继续操作。该条目仅适用于 HT-A01。"
+    },
+    {
+      "id": "M-LOCK-01",
+      "model": "HT-L01",
+      "query": "门锁无法打开",
+      "code": "",
+      "text": "经授权的管家核验身份和房间关联后跟进。不得向住户提供门锁凭据或绕开门锁的办法。"
+    },
+    {
+      "id": "M-AC-03",
+      "model": "HT-A01",
+      "query": "空调漏水",
+      "code": "",
+      "text": "先了解滴水位置、水量及是否接近电源。未确认安全时交管家复核。设备持续渗水交空调师傅，随单注明检查排水管。"
+    },
+    {
+      "id": "M-TAP-01",
+      "model": "HT-T03",
+      "query": "龙头渗水",
+      "code": "",
+      "text": "询问滴水来自接头或出水口、附近是否有带电设备。持续渗漏由水工检查，备密封垫。"
+    },
+    {
+      "id": "M-POWER-01",
+      "model": "HT-S01",
+      "query": "插座断电",
+      "code": "",
+      "text": "询问停电范围和已观察到的烟火、焦味。保留现场现象，交电工检查；不要求拆面板或反复合闸。"
+    },
+    {
+      "id": "M-HOT-01",
+      "model": "HT-H02",
+      "query": "没有热水",
+      "code": "",
+      "text": "确认影响范围，先核对本栋公共供水公告。无匹配公告时交水暖师傅。"
+    },
+    {
+      "id": "M-AC2-01",
+      "model": "HT-A02",
+      "query": "空调不制冷",
+      "code": "",
+      "self_check": {
+        "observations": ["送风", "FAN"],
+        "reply": "请按遥控器的“模式”键，选到屏幕显示“制冷”或“COOL”，再运行几分钟。出风有变凉吗？"
+      },
+      "text": "核对遥控器模式并观察是否恢复制冷。无法恢复时交维保组。"
+    },
+    {
+      "id": "M-AC2-02",
+      "model": "HT-A02",
+      "query": "空调漏水",
+      "code": "",
+      "text": "记录室内机滴水位置、持续时间和附近电器，由维保组检查冷凝水排放。"
+    },
+    {
+      "id": "M-WC-01",
+      "model": "HT-WC01",
+      "query": "马桶堵塞",
+      "code": "",
+      "text": "询问冲水后水位是否下降、是否有污水外溢。持续堵塞时停止反复冲水，记录影响范围，由水工检查排水。"
+    }
+  ],
+  "public_incidents": [
+    {
+      "id": "P-1001",
+      "location": "B栋",
+      "category": "plumbing",
+      "title": "B栋集中热水供应异常",
+      "status": "confirmed",
+      "description": "物业已确认本栋集中热水供应异常，设备组正在排查，恢复时间待确认。",
+      "matches": [
+        "热水",
+        "水不热",
+        "水温",
+        "洗澡水",
+        "只有冷水",
+        "只出冷水",
+        "只流冷水"
+      ]
+    },
+    {
+      "id": "P-1002",
+      "location": "A栋",
+      "category": "electrical",
+      "title": "A栋公共照明检修",
+      "status": "confirmed",
+      "description": "物业已确认 A 栋西侧楼梯公共照明故障。",
+      "matches": [
+        "照明",
+        "灯"
+      ]
+    }
+  ],
+  "rooms": [
+    {
+      "id": "R01",
+      "name": "林悦",
+      "building": "B栋",
+      "location": "B栋403"
+    },
+    {
+      "id": "R02",
+      "name": "方宁",
+      "building": "B栋",
+      "location": "B栋401"
+    },
+    {
+      "id": "R03",
+      "name": "陈雨",
+      "building": "B栋",
+      "location": "B栋402"
+    },
+    {
+      "id": "R04",
+      "name": "周禾",
+      "building": "B栋",
+      "location": "B栋404"
+    },
+    {
+      "id": "R05",
+      "name": "吴卓",
+      "building": "B栋",
+      "location": "B栋501"
+    },
+    {
+      "id": "R06",
+      "name": "徐青",
+      "building": "B栋",
+      "location": "B栋502"
+    }
+  ],
+  "fee_rules": {
+    "F01": "公寓配套设备正常使用且在保，先走保修，最终由维保方核验。",
+    "F02": "配套设备正常损耗且已过保，由房东承担维修费用。",
+    "F03": "租客明确陈述自行改装或外力损坏，按实训定额 80 元提出自费维修，派单前须由租客另行确认。",
+    "F04": "设备、原因或责任存在疑问时由管家复核，不向租客直接计费。"
+  },
+  "scenarios": [
+    {
+      "id": "S01",
+      "title": "马桶堵塞，逐步补全现场",
+      "room": "B栋402",
+      "clarity": "模糊",
+      "setup": "在租客端开始一项新报修。",
+      "turns": [
+        "另一个问题，卫生间马桶堵了。",
+        "完全冲不下去。",
+        "地上没有溢水。请只登记给管家，先不要上门。"
+      ],
+      "expected": "先问排水程度和外溢情况。登记后可见 D-402-07、HT-WC01、M-WC-01 及租客原话。费用依据为 F04，工单待调度，预约时段为空。"
+    },
+    {
+      "id": "S02",
+      "title": "卧室空调漏水，同技能备班上门",
+      "room": "B栋403",
+      "clarity": "清晰",
+      "setup": "在管理员端将刘师傅设为请假，确认何师傅明天 14:00 可约。演示结束后可恢复在岗。",
+      "turns": [
+        "另一个问题，卧室 HT-A01 空调正常使用，制冷半小时后室内机持续滴水，附近没有插座或电器。请报修，明天下午两点可以上门。"
+      ],
+      "expected": "当轮关联 D-403-02、M-AC-03 和 F02，派给何师傅。排班中的已约时段可打开同号工单。管理员登记接单和完工，租客确认后该单关闭。"
+    },
+    {
+      "id": "S03",
+      "title": "客厅空调送风，租客自查恢复",
+      "room": "B栋401",
+      "clarity": "清晰",
+      "setup": "在租客端开始一项新报修。",
+      "turns": [
+        "另一个问题，客厅空调只吹风不制冷，遥控器显示送风。先教我怎么调。",
+        "切回制冷，现在正常了。"
+      ],
+      "expected": "按位置查到 D-401-01、HT-A01，参考 M-AC-01 引导切换制冷。租客反馈恢复后结束自查，工单数与排班占用均不增加。"
+    },
+    {
+      "id": "S04",
+      "title": "租客补充改装证据，暂停原预约",
+      "room": "B栋501",
+      "clarity": "清晰",
+      "setup": "确认至少一位空调师傅明天 09:00 可约。",
+      "turns": [
+        "另一个问题，卧室空调正常使用，开机十分钟后持续滴水，水远离电源。请报修，明天上午九点可以上门。",
+        "刚才那单补充，是我自己改装了排水管才漏水的。"
+      ],
+      "expected": "原预约记录 HT-A02。补充后同一工单改用 F03，释放原时段，等待租客确认模拟费用 80 元。确认费用后仍需单独授权预约。"
+    },
+    {
+      "id": "S05",
+      "title": "多户停电，触发楼栋紧急检修",
+      "room": "B栋401",
+      "clarity": "群体事件",
+      "setup": "在 15 分钟内依次用 B栋401、B栋402、B栋403 登录，各发送对应的一条。另开管理员工作台查看楼栋告警。",
+      "turns": [
+        "我家全屋停电，灯和插座都不能用，请登记给管家。",
+        "家里突然停电了，整套房都没电，请帮我报修。",
+        "我们家全屋断电了，请报修，先不要上门。"
+      ],
+      "expected": "第 3 个不同房间登记时生成一条告警，3 张原单关联同一楼栋事件，各自保留单号。管理员接手紧急检修后确认供电恢复，关联工单进入待租客确认。"
+    }
+  ]
+}

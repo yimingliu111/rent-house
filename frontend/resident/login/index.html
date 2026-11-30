@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#183a69">
+  <title>用户登录 · 修房通</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/plan.css">
+  <link rel="stylesheet" href="/access.css">
+  <script src="/access.js" type="module"></script>
+</head>
+<body class="access" data-portal="resident">
+  <a class="skip" href="#main">跳至用户登录</a>
+  <header class="appbar"><div class="appbar-inner"><a class="brand" href="/" aria-label="修房通首页"><img src="/favicon.svg" width="35" height="35" alt=""><b>修房通</b></a><a class="access-back" href="/">返回入口</a></div></header>
+  <main class="access-wrap" id="main">
+    <div class="access-spread">
+      <div class="access-art">
+        <div><p class="art-title">租客报修室</p><p class="art-line">上报故障、查看上门安排和维修进度。</p></div>
+        <div class="plan-preview" id="preview" aria-hidden="true"></div>
+      </div>
+      <section class="access-form" aria-labelledby="access-title">
+        <h1 id="access-title">用户登录</h1>
+        <p class="form-intro">选择入住的房间，填写对应房间的登录密码。</p>
+        <form id="login-form" method="post" autocomplete="on">
+          <label for="room">房间号</label><select id="room" name="room" autocomplete="username" required disabled><option value="">正在读取房间…</option></select>
+          <label for="password">房间密码</label>
+          <input id="password" type="password" name="password" autocomplete="current-password" required maxlength="256">
+          <p id="login-error" class="login-error" role="alert" hidden></p>
+          <button type="button" class="reload-rooms" id="retry-login" hidden>重新连接</button>
+          <button type="submit" class="primary auth-submit" id="login-submit" disabled>进入我的房间<span data-icon="send"></span></button>
+        </form>
+        <p class="access-help">房间密码请向公寓管理员领取。</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

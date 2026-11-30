@@ -1,0 +1,10 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {"name": "调试后端 Agent", "type": "debugpy", "request": "launch", "module": "backend.server", "cwd": "${workspaceFolder}", "console": "integratedTerminal"},
+    {"name": "启动前端服务", "type": "debugpy", "request": "launch", "program": "${workspaceFolder}/dev_frontend.py", "cwd": "${workspaceFolder}", "console": "integratedTerminal"}
+  ],
+  "compounds": [
+    {"name": "调试前端与后端", "configurations": ["调试后端 Agent", "启动前端服务"], "stopAll": true}
+  ]
+}
